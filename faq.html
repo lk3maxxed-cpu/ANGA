@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQs — ANGA Art Not Genocide Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E63946;
+    --red-deep: #C8273A;
+    --green: #1A7A3E;
+    --black: #0A0A0A;
+    --paper: #F5F2EA;
+    --ink: #0A0A0A;
+    --muted: #888;
+    --muted-light: #BBB;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--paper);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection { background: var(--red); color: var(--black); }
+
+  .container { max-width: 1400px; margin: 0 auto; padding: 0 32px; }
+
+  /* MASTHEAD */
+  .masthead { background: var(--black); padding: 22px 0; border-bottom: 2px solid var(--red); }
+  .masthead-inner { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 32px; }
+  .logo-mark { display: block; height: 88px; width: auto; }
+  .masthead-meta { text-align: right; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-light); line-height: 1.6; }
+  .masthead-meta .lg { font-weight: 800; font-size: 15px; letter-spacing: 0.04em; display: block; margin-bottom: 4px; color: var(--paper); }
+
+  /* NAV */
+  nav.primary { background: var(--black); border-bottom: 1px solid #222; position: sticky; top: 0; z-index: 50; }
+  .nav-inner { display: flex; align-items: stretch; justify-content: space-between; }
+  .nav-group { display: flex; }
+  .nav-link { padding: 18px 26px; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; color: var(--paper); border-right: 1px solid #222; display: flex; align-items: center; gap: 10px; transition: background 0.15s, color 0.15s; }
+  .nav-group.right .nav-link { border-right: none; border-left: 1px solid #222; }
+  .nav-link:hover { background: var(--red); color: var(--paper); }
+  .nav-link.active { background: var(--red); color: var(--paper); }
+  .nav-link .yr { font-weight: 500; font-size: 10px; opacity: 0.65; letter-spacing: 0.12em; }
+  .nav-link[data-campaign="2026"] .dot { width: 8px; height: 8px; background: var(--red); display: inline-block; border-radius: 50%; }
+  .nav-link[data-campaign="2024"] .dot { width: 8px; height: 8px; background: var(--green); display: inline-block; border-radius: 50%; }
+
+  /* PAGE HEADER */
+  .page-header { background: var(--black); padding: 80px 0 64px; border-bottom: 4px solid var(--red); position: relative; overflow: hidden; }
+  .page-header-inner { position: relative; z-index: 2; }
+  .page-eyebrow { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--paper); background: var(--red); padding: 9px 14px; display: inline-block; margin-bottom: 32px; }
+  .page-title { font-family: 'Inter', sans-serif; font-weight: 900; font-size: clamp(56px, 9vw, 130px); line-height: 0.92; letter-spacing: -0.035em; color: var(--paper); text-transform: uppercase; max-width: 14ch; }
+  .page-title .red { color: var(--red); }
+  .page-header-deco { position: absolute; top: 40px; right: -40px; font-family: 'Inter', sans-serif; font-weight: 900; font-size: clamp(200px, 30vw, 480px); line-height: 0.8; letter-spacing: -0.06em; color: var(--red); opacity: 0.06; z-index: 1; pointer-events: none; user-select: none; }
+
+  /* FAQ SECTION */
+  .faq-section { background: var(--paper); color: var(--ink); padding: 96px 0 104px; border-bottom: 4px solid var(--ink); }
+  .faq-inner { max-width: 900px; margin: 0 auto; padding: 0 32px; }
+  .faq-intro { font-weight: 500; font-size: clamp(17px, 1.2vw, 19px); line-height: 1.6; color: var(--muted); margin-bottom: 64px; max-width: 60ch; border-left: 6px solid var(--red); padding-left: 24px; }
+
+  /* ACCORDION */
+  .accordion { border-top: 2px solid var(--ink); }
+
+  .accordion-item { border-bottom: 1px solid #CCC; }
+
+  .accordion-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 28px 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    text-align: left;
+    color: var(--ink);
+  }
+
+  .accordion-trigger:hover .accordion-question { color: var(--red); }
+
+  .accordion-num {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    min-width: 36px;
+    padding-top: 4px;
+  }
+
+  .accordion-question {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: clamp(17px, 1.4vw, 21px);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    flex: 1;
+    transition: color 0.15s;
+  }
+
+  .accordion-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--ink);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 20px;
+    flex-shrink: 0;
+    transition: background 0.15s, transform 0.25s;
+    line-height: 1;
+    margin-top: 2px;
+  }
+
+  .accordion-item.open .accordion-icon {
+    background: var(--red);
+    transform: rotate(45deg);
+  }
+
+  .accordion-body {
+    display: none;
+    padding: 0 0 36px 60px;
+  }
+
+  .accordion-item.open .accordion-body { display: block; }
+
+  .accordion-body p {
+    font-weight: 400;
+    font-size: clamp(16px, 1.1vw, 17.5px);
+    line-height: 1.7;
+    color: var(--ink);
+    margin-bottom: 16px;
+    max-width: 68ch;
+  }
+
+  .accordion-body p:last-child { margin-bottom: 0; }
+
+  .accordion-body a {
+    color: var(--red);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .accordion-body a:hover { color: var(--red-deep); }
+
+  .accordion-body strong { font-weight: 800; }
+
+  /* CONTACT CTA */
+  .contact-cta { margin-top: 72px; background: var(--ink); color: var(--paper); padding: 48px 40px; border-left: 12px solid var(--red); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+  .contact-cta-text .label { font-weight: 800; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
+  .contact-cta-text .heading { font-weight: 900; font-size: clamp(22px, 2vw, 30px); line-height: 1.1; letter-spacing: -0.02em; text-transform: uppercase; }
+  .contact-cta-link { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--paper); text-decoration: none; background: var(--red); padding: 16px 28px; display: inline-flex; align-items: center; gap: 12px; transition: background 0.15s; white-space: nowrap; }
+  .contact-cta-link:hover { background: var(--red-deep); }
+
+  /* FOOTER */
+  footer.site { background: var(--ink); color: var(--paper); padding: 64px 0 32px; border-top: 4px solid var(--red); }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 44px; border-bottom: 1px solid #222; }
+  .footer-brand { font-weight: 500; font-size: 16px; line-height: 1.55; max-width: 38ch; color: var(--muted-light); }
+  .footer-col h4 { font-weight: 800; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 16px; color: var(--red); }
+  .footer-col a { display: block; font-weight: 600; font-size: 14px; color: var(--paper); text-decoration: none; padding: 5px 0; text-transform: uppercase; letter-spacing: 0.05em; }
+  .footer-col a:hover { color: var(--red); }
+  .footer-bottom { margin-top: 28px; display: flex; justify-content: space-between; font-weight: 600; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .masthead-inner { grid-template-columns: 1fr; gap: 18px; text-align: center; }
+    .masthead-meta { text-align: center; }
+    .nav-inner { flex-direction: column; }
+    .nav-group { justify-content: center; flex-wrap: wrap; }
+    .nav-group.right .nav-link { border-left: none; border-right: 1px solid #222; }
+    .nav-link:last-child { border-right: none; }
+    .page-header-deco { display: none; }
+    .faq-inner { padding: 0 20px; }
+    .accordion-body { padding-left: 20px; }
+    .contact-cta { flex-direction: column; align-items: flex-start; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
+  }
+  @media (max-width: 560px) {
+    .footer-top { grid-template-columns: 1fr; }
+    .accordion-question { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="container">
+    <div class="masthead-inner">
+      <a href="index.html">
+        <svg class="logo-mark" viewBox="0 0 220 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="72" font-family="Inter,sans-serif" font-weight="900" font-size="80" letter-spacing="-4" fill="#F5F2EA">ANGA</text>
+        </svg>
+      </a>
+      <div class="masthead-meta">
+        <span class="lg">Art Not Genocide Alliance</span>
+        artnotgenocidealliance@proton.me
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="primary">
+  <div class="container">
+    <div class="nav-inner">
+      <div class="nav-group">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#letter" class="nav-link" data-campaign="2026"><span class="dot"></span>Venice 2026 <span class="yr">Active</span></a>
+        <a href="#" class="nav-link" data-campaign="2024"><span class="dot"></span>Venice 2024 <span class="yr">Archive</span></a>
+      </div>
+      <div class="nav-group right">
+        <a href="#" class="nav-link">Press</a>
+        <a href="#" class="nav-link">About</a>
+        <a href="faq.html" class="nav-link active">FAQs</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-inner">
+      <div class="page-eyebrow">Questions &amp; Answers</div>
+      <h1 class="page-title">Fre&shy;quently<br>Asked <span class="red">Questions</span></h1>
+    </div>
+  </div>
+  <div class="page-header-deco">FAQ</div>
+</section>
+
+<!-- FAQ ACCORDION -->
+<section class="faq-section">
+  <div class="faq-inner">
+    <p class="faq-intro">Everything you need to know about ANGA, our campaign, and how you can get involved in demanding the exclusion of Israel from the Venice Biennale.</p>
+
+    <div class="accordion">
+
+      <div class="accordion-item open">
+        <button class="accordion-trigger" aria-expanded="true">
+          <span class="accordion-num">01</span>
+          <span class="accordion-question">Who is ANGA?</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p>ANGA is an international group of artists, curators, writers, and cultural workers who have come together to call for the exclusion of Israel at the Venice Biennale. ANGA is a collective with no sole authors. We commit to the power of collective action and the principles of shared responsibility. The more of us there are, the more of us there are.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-num">02</span>
+          <span class="accordion-question">Is Israel definitely participating in the Biennale?</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p>Yes. Several sources have confirmed that Israel will participate in an alternative pavilion, in the Arsenale, facilitated by the biennale. Israel's Ministry of Culture announced an open call for artists in August. The artistic team was announced in early December as artist Belu-Simion Fainaru and curators Sorin Heller and Avital Bar Shay.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-num">03</span>
+          <span class="accordion-question">What about the ceasefire — doesn't that change your campaign?</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p>A "ceasefire" came into effect on 10 October 2025, which Israel has already violated nearly 400 times. Since then, over 300 Palestinians have been murdered by Israeli attacks. The delivery of aid — including tents, food, and medicine — remains heavily restricted. The population of Gaza is now living in 47% of its previous territory, in unacceptable conditions, with every aspect of their lives under Israeli brutal control.</p>
+          <p>The ceasefire has not stopped the ongoing genocide and Israel has not been held to account for its war crimes. We refuse to allow Israel to preserve its place on the international art world stage. The absolute isolation of Israel is more important than ever and can only be achieved through collective action.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-num">04</span>
+          <span class="accordion-question">Has ANGA approached the Biennale?</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p>Yes. ANGA sent an initial letter demanding the exclusion of Israel to the Biennale on 2 October 2025. The Biennale has not responded.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-num">05</span>
+          <span class="accordion-question">What is the current status of the letter circulated among 2026 participants?</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p>ANGA is asking 2026 Venice Biennale participants to sign a letter that demands the exclusion of the Israeli pavilion. Many participating artists and curators from the national pavilions have already signed. We will soon reach out to main exhibition artists.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-num">06</span>
+          <span class="accordion-question">If I sign the letter, does this mean I am expected to boycott the Biennale?</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p>The letter we are asking participants to sign right now is a simple and clear demand for the exclusion of Israel. We want to present the Biennale management with overwhelming evidence of support for this demand among participating artists, curators and art workers — to make clear to the Biennale that participants do not wish to share space with a state committing genocide.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-num">07</span>
+          <span class="accordion-question">Why are ANGA anonymous?</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p>ANGA organisers are also artists, curators and art workers. Palestine solidarity organisers face extreme, targeted harassment, doxxing and legal threats from governments and the Zionist lobby, including from groups such as UK Lawyers for Israel and Canary Mission. Organisers can be surveilled and intimidated, threatened with deportation or receive safety threats.</p>
+          <p>Anonymity protects ANGA's most vulnerable and marginalised members and ensures our campaign remains focused on protesting against the cultural normalisation of Israel rather than the identities of individuals.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-num">08</span>
+          <span class="accordion-question">Is calling to exclude Israel from the Biennale anti-Jewish or antisemitic?</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p>A national pavilion at Venice is an official cultural representation of the state in question. Calling for the exclusion of Israel from the Biennale is not anti-Jewish or antisemitic, neither is criticising the state of Israel for its actions. All 193 Member States of the United Nations are responsible to obey international law and Israel cannot be the only exception.</p>
+          <p>Asking for the exclusion of Israel's state-funded pavilion is a matter of holding an apartheid state, presently on trial at the International Court of Justice for plausible genocide against Palestinians in Gaza, accountable. ANGA's campaign is about addressing human rights, equality, and justice, rather than targeting individuals based on their religion or ethnicity.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-num">09</span>
+          <span class="accordion-question">Isn't art a bridge between cultures, and between people?</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p>A bridge cannot connect an apartheid state occupier with those it occupies. Equal partners can perhaps strive to connect by a bridge, but in the asymmetrical context of an occupier that forces degraded terms of existence on the occupied, there can be no bridge.</p>
+          <p>The reduction of art's function to that of a mere "bridge" is a deceptive facade, ultimately catering to agendas of diplomacy and power. The systematic destruction of cultural institutions and essential infrastructure in Palestinian territories undermines any semblance of cultural exchange and perpetuates a cycle of injustice and inequality.</p>
+          <p>In the face of such grave offenses, mere artistic expressions cannot bridge the chasm of suffering and loss experienced by Palestinians under occupation. No "bridge" can connect Palestinians to the libraries, galleries, mosques, bookshops, and schools that Israel has destroyed and eradicated in Gaza. Art cannot transcend the contexts in which it exists.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span class="accordion-num">10</span>
+          <span class="accordion-question">Can I contact ANGA?</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-body">
+          <p>Yes — email us at <a href="mailto:artnotgenocidealliance@proton.me">artnotgenocidealliance@proton.me</a></p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="contact-cta">
+      <div class="contact-cta-text">
+        <div class="label">Get in touch</div>
+        <div class="heading">Have a question not answered here?</div>
+      </div>
+      <a href="mailto:artnotgenocidealliance@proton.me" class="contact-cta-link">Email ANGA →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">Art Not Genocide Alliance — an international collective of artists, curators, writers, and cultural workers demanding accountability at the Venice Biennale.</div>
+      <div class="footer-col"><h4>Campaigns</h4><a href="index.html#letter">Venice 2026</a><a href="#">Venice 2024</a></div>
+      <div class="footer-col"><h4>Site</h4><a href="#">Press</a><a href="#">About</a><a href="faq.html">FAQs</a></div>
+      <div class="footer-col"><h4>Contact</h4><a href="#">Instagram</a><a href="mailto:artnotgenocidealliance@proton.me">Email</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Art Not Genocide Alliance</span>
+      <span>artnotgenocidealliance@proton.me</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.accordion-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.accordion-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.accordion-trigger').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
