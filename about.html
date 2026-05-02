@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — ANGA Art Not Genocide Alliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E63946;
+    --red-deep: #C8273A;
+    --green: #1A7A3E;
+    --black: #0A0A0A;
+    --paper: #F5F2EA;
+    --ink: #0A0A0A;
+    --muted: #888;
+    --muted-light: #BBB;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--paper);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection { background: var(--red); color: var(--black); }
+
+  .container { max-width: 1400px; margin: 0 auto; padding: 0 32px; }
+
+  /* MASTHEAD */
+  .masthead { background: var(--black); padding: 22px 0; border-bottom: 2px solid var(--red); }
+  .masthead-inner { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 32px; }
+  .logo-mark { display: block; height: 88px; width: auto; }
+  .masthead-meta { text-align: right; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-light); line-height: 1.6; }
+  .masthead-meta .lg { font-weight: 800; font-size: 15px; letter-spacing: 0.04em; display: block; margin-bottom: 4px; color: var(--paper); }
+
+  /* NAV */
+  nav.primary { background: var(--black); border-bottom: 1px solid #222; position: sticky; top: 0; z-index: 50; }
+  .nav-inner { display: flex; align-items: stretch; justify-content: space-between; }
+  .nav-group { display: flex; }
+  .nav-link { padding: 18px 26px; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; color: var(--paper); border-right: 1px solid #222; display: flex; align-items: center; gap: 10px; transition: background 0.15s, color 0.15s; }
+  .nav-group.right .nav-link { border-right: none; border-left: 1px solid #222; }
+  .nav-link:hover { background: var(--red); color: var(--paper); }
+  .nav-link.active { background: var(--red); color: var(--paper); }
+  .nav-link .yr { font-weight: 500; font-size: 10px; opacity: 0.65; letter-spacing: 0.12em; }
+  .nav-link[data-campaign="2026"] .dot { width: 8px; height: 8px; background: var(--red); display: inline-block; border-radius: 50%; }
+  .nav-link[data-campaign="2024"] .dot { width: 8px; height: 8px; background: var(--green); display: inline-block; border-radius: 50%; }
+
+  /* PAGE HEADER */
+  .page-header { background: var(--black); padding: 80px 0 64px; border-bottom: 4px solid var(--red); position: relative; overflow: hidden; }
+  .page-header-inner { position: relative; z-index: 2; }
+  .page-eyebrow { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--paper); background: var(--red); padding: 9px 14px; display: inline-block; margin-bottom: 32px; }
+  .page-title { font-family: 'Inter', sans-serif; font-weight: 900; font-size: clamp(56px, 9vw, 130px); line-height: 0.92; letter-spacing: -0.035em; color: var(--paper); text-transform: uppercase; }
+  .page-title .red { color: var(--red); }
+  .page-header-deco { position: absolute; top: 40px; right: -40px; font-family: 'Inter', sans-serif; font-weight: 900; font-size: clamp(200px, 30vw, 480px); line-height: 0.8; letter-spacing: -0.06em; color: var(--red); opacity: 0.06; z-index: 1; pointer-events: none; user-select: none; }
+
+  /* ABOUT SECTION */
+  .about-section { background: var(--paper); color: var(--ink); padding: 96px 0 104px; border-bottom: 4px solid var(--ink); }
+  .about-inner { max-width: 900px; margin: 0 auto; padding: 0 32px; }
+
+  /* MISSION STATEMENT */
+  .mission {
+    margin-bottom: 72px;
+  }
+
+  .mission-lead {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: clamp(22px, 2.4vw, 32px);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 2px solid #CCC;
+  }
+
+  .mission-lead .red { color: var(--red); }
+
+  .mission-body p {
+    font-weight: 400;
+    font-size: clamp(16px, 1.15vw, 18px);
+    line-height: 1.75;
+    color: #333;
+    margin-bottom: 20px;
+    max-width: 68ch;
+  }
+
+  .mission-body p:last-child { margin-bottom: 0; }
+
+  /* MANIFESTO BLOCK */
+  .manifesto {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 56px 48px;
+    margin-bottom: 72px;
+    border-left: 12px solid var(--red);
+    position: relative;
+  }
+
+  .manifesto-label {
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 24px;
+  }
+
+  .manifesto-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: clamp(18px, 2vw, 26px);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--paper);
+  }
+
+  .manifesto-text .accent {
+    color: var(--red);
+  }
+
+  /* CTA BLOCK */
+  .action-cta {
+    background: var(--red);
+    padding: 56px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+
+  .action-cta-text .label {
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 12px;
+  }
+
+  .action-cta-text .heading {
+    font-weight: 900;
+    font-size: clamp(26px, 2.5vw, 38px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: var(--paper);
+  }
+
+  .action-btn {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--red);
+    text-decoration: none;
+    background: var(--paper);
+    padding: 18px 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+
+  .action-btn:hover { background: var(--ink); color: var(--paper); }
+
+  /* FOOTER */
+  footer.site { background: var(--ink); color: var(--paper); padding: 64px 0 32px; border-top: 4px solid var(--red); }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 44px; border-bottom: 1px solid #222; }
+  .footer-brand { font-weight: 500; font-size: 16px; line-height: 1.55; max-width: 38ch; color: var(--muted-light); }
+  .footer-col h4 { font-weight: 800; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 16px; color: var(--red); }
+  .footer-col a { display: block; font-weight: 600; font-size: 14px; color: var(--paper); text-decoration: none; padding: 5px 0; text-transform: uppercase; letter-spacing: 0.05em; }
+  .footer-col a:hover { color: var(--red); }
+  .footer-bottom { margin-top: 28px; display: flex; justify-content: space-between; font-weight: 600; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .masthead-inner { grid-template-columns: 1fr; gap: 18px; text-align: center; }
+    .masthead-meta { text-align: center; }
+    .nav-inner { flex-direction: column; }
+    .nav-group { justify-content: center; flex-wrap: wrap; }
+    .nav-group.right .nav-link { border-left: none; border-right: 1px solid #222; }
+    .nav-link:last-child { border-right: none; }
+    .page-header-deco { display: none; }
+    .about-inner { padding: 0 20px; }
+    .manifesto { padding: 40px 28px; }
+    .action-cta { flex-direction: column; align-items: flex-start; padding: 40px 28px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
+  }
+  @media (max-width: 560px) {
+    .footer-top { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="container">
+    <div class="masthead-inner">
+      <a href="index.html">
+        <img class="logo-mark" src="assets/anga_logo.png" alt="ANGA — Art Not Genocide Alliance">
+      </a>
+      <div class="masthead-meta">
+        <span class="lg">Art Not Genocide Alliance</span>
+        artnotgenocidealliance@proton.me
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="primary">
+  <div class="container">
+    <div class="nav-inner">
+      <div class="nav-group">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html#letter" class="nav-link" data-campaign="2026"><span class="dot"></span>Venice 2026 <span class="yr">Active</span></a>
+        <a href="#" class="nav-link" data-campaign="2024"><span class="dot"></span>Venice 2024 <span class="yr">Archive</span></a>
+      </div>
+      <div class="nav-group right">
+        <a href="press.html" class="nav-link">Press</a>
+        <a href="about.html" class="nav-link active">About</a>
+        <a href="faq.html" class="nav-link">FAQs</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container">
+    <div class="page-header-inner">
+      <div class="page-eyebrow">Who We Are</div>
+      <h1 class="page-title">Art Not<br><span class="red">Genocide</span><br>Alliance</h1>
+    </div>
+  </div>
+  <div class="page-header-deco">ANGA</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section">
+  <div class="about-inner">
+
+    <div class="mission">
+      <p class="mission-lead">ANGA is an international group of artists, curators, writers, and cultural workers who have come together to call for the <span class="red">exclusion of Israel</span> at the Venice Biennale.</p>
+      <div class="mission-body">
+        <p>We invite you to share the ethical and political position expressed in the open letter to the Venice Biennale and to be part of our address.</p>
+      </div>
+    </div>
+
+    <div class="manifesto">
+      <div class="manifesto-label">Our Commitment</div>
+      <p class="manifesto-text">ANGA is a collective with no sole authors. This open letter is authored by all who sign it. We commit to the power of collective action and the principles of shared responsibility. <span class="accent">The more of us there are, the more of us there are.</span></p>
+    </div>
+
+    <div class="action-cta">
+      <div class="action-cta-text">
+        <div class="label">Join the campaign</div>
+        <div class="heading">Take Action</div>
+      </div>
+      <a href="index.html#letter" class="action-btn">Sign the Letter →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">Art Not Genocide Alliance — an international collective of artists, curators, writers, and cultural workers demanding accountability at the Venice Biennale.</div>
+      <div class="footer-col"><h4>Campaigns</h4><a href="index.html#letter">Venice 2026</a><a href="#">Venice 2024</a></div>
+      <div class="footer-col"><h4>Site</h4><a href="press.html">Press</a><a href="about.html">About</a><a href="faq.html">FAQs</a></div>
+      <div class="footer-col"><h4>Contact</h4><a href="#">Instagram</a><a href="mailto:artnotgenocidealliance@proton.me">Email</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Art Not Genocide Alliance</span>
+      <span>artnotgenocidealliance@proton.me</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
